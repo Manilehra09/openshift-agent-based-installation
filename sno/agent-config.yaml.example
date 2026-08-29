@@ -1,0 +1,12 @@
+apiVersion: v1alpha1
+kind: AgentConfig
+metadata:
+  name: sno-cluster
+# The IP this node is expected to get (via DHCP reservation) or a static IP you assign.
+# If you don't pin this via a DHCP reservation, the node may come up on a different
+# address than what you put here — see docs/troubleshooting.md.
+rendezvousIP: 192.168.1.50
+# Uncomment if your network doesn't allow outbound NTP to public pools,
+# or if the "Host couldn't synchronize with any NTP server" validation fails.
+# additionalNTPSources:
+#   - pool.ntp.org

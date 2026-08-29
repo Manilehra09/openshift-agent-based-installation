@@ -1,0 +1,27 @@
+apiVersion: v1alpha1
+kind: AgentConfig
+metadata:
+  name: compact-cluster
+# rendezvousIP: pick one of the three master IPs below, or omit it if using
+# static networking (in which case it's inferred). With pure DHCP + no static
+# networkConfig per host, you must still declare it explicitly.
+rendezvousIP: 192.168.1.51
+hosts:
+  - hostname: master-0
+    role: master
+    interfaces:
+      - name: eno1
+        macAddress: AA:AA:AA:AA:AA:01   # replace with each VM's actual MAC
+  - hostname: master-1
+    role: master
+    interfaces:
+      - name: eno1
+        macAddress: AA:AA:AA:AA:AA:02
+  - hostname: master-2
+    role: master
+    interfaces:
+      - name: eno1
+        macAddress: AA:AA:AA:AA:AA:03
+# Uncomment if NTP validation fails (no reachable public NTP pool):
+# additionalNTPSources:
+#   - pool.ntp.org
